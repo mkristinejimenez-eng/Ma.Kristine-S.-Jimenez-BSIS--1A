@@ -1,0 +1,111 @@
+#include <iostream>
+#include <string>
+#include <iomanip>
+#include <limits>
+using namespace std;
+
+int main() {
+
+
+    int assetID, choice;
+    string assetName, category, employeeName;
+    string department, condition;
+    string purchaseDate, warranty;
+    double purchasePrice;
+
+    cout << "       ASSET MANAGEMENT SYSTEM      " << endl;
+
+    cout << "\nEnter Asset ID: ";
+    cin >> assetID;
+
+    cout << "Enter Asset Name: ";
+    cin >> assetName;
+
+    cout << "\nSelect Asset Category:" << endl;
+    cout << "1. Laptop" << endl;
+    cout << "2. Printer" << endl;
+    cout << "3. Desktop Computer" << endl;
+    cout << "4. Monitor" << endl;
+    cout << "Enter choice: ";
+    cin >> choice;
+
+    switch (choice) {
+        case 1: category = "Laptop"; break;
+        case 2: category = "Printer"; break;
+        case 3: category = "Desktop Computer"; break;
+        case 4: category = "Monitor"; break;
+        default: category = "Other";
+    }
+
+    cout << "\nEnter Employee Name (or None): " << endl;
+
+
+    cout << "Enter Department: " << endl;
+
+    cout << "\nSelect Hardware Condition:" << endl;
+    cout << "1. Good" << endl;
+    cout << "2. Damaged" << endl;
+    cout << "3. Needs Repair" << endl;
+    cout << "Enter choice: ";
+    cin >> choice;
+
+    switch (choice) {
+        case 1: condition = "Good"; break;
+        case 2: condition = "Damaged"; break;
+        case 3: condition = "Needs Repair"; break;
+        default: condition = "Unknown";
+    }
+
+
+
+    cout << "\nEnter Purchase Date (MM/DD/YYYY): " << endl;
+
+
+    cout << "Enter Purchase Price: " << endl;
+    cin >> purchasePrice;
+
+    cout << "Is the asset under warranty? (Yes/No): " << endl;
+
+
+
+    cout << "          ASSET INFORMATION        " << endl;
+
+
+    cout << "Asset ID: " << assetID << endl;
+    cout << "Asset Name: " << assetName << endl;
+    cout << "Category: " << category << endl;
+    cout << "Employee: " << employeeName << endl;
+    cout << "Department: " << department << endl;
+    cout << "Condition: " << condition << endl;
+    cout << "Purchase Date: " << purchaseDate << endl;
+
+    cout << fixed << setprecision(2);
+    cout << "Purchase Price: P" << purchasePrice << endl;
+
+    cout << "Warranty: " << warranty << endl;
+
+
+    if (employeeName == "None" || employeeName == "none") {
+        cout << "Status: UNASSIGNED ASSET" << endl;
+    }
+    else {
+        cout << "Status: ASSIGNED" << endl;
+    }
+
+
+    if (condition == "Damaged" ||
+        condition == "Needs Repair") {
+        cout << "Warning: Asset needs attention!" << endl;
+        cout << "Maintenance Status: REQUIRED" << endl;
+    }
+    else if (condition == "Good") {
+        cout << "Maintenance Status: NOT REQUIRED" << endl;
+    }
+    else {
+        cout << "Maintenance Status: CHECK CONDITION" << endl;
+    }
+
+    cout << "    ASSET RECORD COMPLETED!        " << endl;
+
+    return 0;
+}
